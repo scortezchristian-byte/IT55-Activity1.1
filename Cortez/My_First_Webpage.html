@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="This is my first HTML page." />
+  <meta name="keywords" content="HTML, beginner, web development" />
+  <meta name="author" content="Christian D. Cortez" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My First Webpage</title>
+  <style>
+    /* Reset some default styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #91979b;
+      color: #212121;
+      margin: 40px auto;
+      max-width: 720px;
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    h1, h2 {
+      font-weight: 600;
+      margin-bottom: 0.5em;
+      color: #222;
+    }
+    p {
+      margin-bottom: 1em;
+      color: #444;
+    }
+    a {
+      color: #0077cc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #005fa3;
+      text-decoration: underline;
+    }
+    ul, ol {
+      margin-bottom: 1em;
+      padding-left: 1.2em;
+    }
+    li {
+      margin-bottom: 0.3em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5em;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.75em 1em;
+      text-align: left;
+    }
+    th {
+      background-color: #e9ecef;
+    }
+    /* Form Styles */
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      max-width: 100%;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 15px;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 80px;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #0077cc;
+      box-shadow: 0 0 5px rgba(0, 119, 204, 0.5);
+    }
+    /* Send Button */
+    input[type="submit"] {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 12px rgba(0, 119, 204, 0.4);
+    }
+    input[type="submit"]:hover {
+      background-color: #005fa3;
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 95, 163, 0.6);
+    }
+    input[type="submit"]:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 8px rgba(0, 95, 163, 0.4);
+    }
+    /* Animated pulse effect */
+    input[type="submit"]::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+      background: rgba(0, 119, 204, 0.3);
+      border-radius: 30px;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+    input[type="submit"]:hover::after {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+  <script>
+    function greet() {
+      alert("Hello! Welcome to my page.");
+    }
+  </script>
+</head>
+<body onload="greet()">
+  <h1>Welcome to My First Webpage</h1>
+  <p>This is a <strong>bold</strong> statement, and here is some <em>italic</em> text.</p>
+  <p style="background-color:#206969; color:#fff; padding:10px; border-radius:6px;">This paragraph is highlighted using CSS</p>
+
+  <h2>My favorite Fruits</h2>
+  <ul>
+    <li style="color: #d9534f;">Banana</li>
+    <li style="color: #6f42c1;">Jackfruit</li>
+    <li style="color: #93eca8;">Candy blossom</li>
+  </ul>
+
+  <h2>Steps to Make Tea</h2>
+  <ol>
+    <li>Boil Water</li>
+    <li>Add tea leaves</li>
+    <li>Pour into a cup</li>
+  </ol>
+
+  <p>Visit <a href="https://www.w3schools.com/html/html_lists_unordered.asp" target="_blank" rel="noopener noreferrer">Example Website</a> for more info.</p>
+
+  <h2>My favorite Song</h2>
+  <audio controls style="width: 100%;">
+    <source src="c:\Users\ciscstudent\Downloads\song.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <h2>My Favorite Movie Scene</h2>
+  <video controls width="100%" style="max-width: 500px; height: auto; border-radius: 6px;">
+    <source src="clip.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <h2>My Favorite Picture</h2>
+  <img src="thumb-1920-397989.jpg" alt="A beautiful view" style="width: 100%; max-width: 500px; border-radius: 6px;" />
+
+  <div style="border: 1px solid #ccc; padding: 15px; margin-top: 15px; border-radius: 6px; color: #555;">
+    <p>This is a block container using <span style="color: #d9534f;">div</span> and <span style="font-weight: bold;">span</span> elements.</p>
+  </div>
+
+  <h2>Class Schedule</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Subject</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Monday</td>
+        <td>HTML Basics</td>
+      </tr>
+      <tr>
+        <td>Tuesday</td>
+        <td>CSS Basics</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Contact Me</h2>
+  <form>
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+    <input type="submit" value="Send" />
+  </form>
+</body>
+</html>
